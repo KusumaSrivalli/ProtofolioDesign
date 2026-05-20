@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kusuma Srivalli - Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #0f0f18;
+    --bg3: #13131e;
+    --accent: #00ff88;
+    --accent2: #00ccff;
+    --accent3: #ff6b6b;
+    --text: #e8e8f0;
+    --muted: #6b6b88;
+    --border: #1e1e2e;
+    --card: #111120;
+    --font: 'JetBrains Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--accent); color: #000; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,15,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-size: 18px; font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2px;
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 12px; letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-socials { display: flex; gap: 1rem; }
+  .nav-socials a {
+    color: var(--muted); text-decoration: none;
+    font-size: 11px; letter-spacing: 1px;
+    padding: 4px 10px; border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .nav-socials a:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* HERO */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--accent) 1px, transparent 1px),
+      linear-gradient(90deg, var(--accent) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .hero-avatar {
+    width: 80px; height: 80px;
+    border: 2px solid var(--accent);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 700; color: var(--accent);
+    margin: 0 auto 2rem;
+    position: relative;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(0,255,136,0.3); }
+    50% { box-shadow: 0 0 0 12px rgba(0,255,136,0); }
+  }
+  .hero-name-big {
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -2px;
+    color: var(--text);
+  }
+  .hero-name-big span { color: var(--accent); }
+  .hero-sub {
+    font-size: 14px; color: var(--muted);
+    margin-top: 1.5rem; letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .hero-sub span { color: var(--accent2); }
+  .hero-college {
+    margin-top: 0.75rem;
+    font-size: 13px; color: var(--muted);
+  }
+  .hero-links {
+    display: flex; gap: 1.5rem; margin-top: 2.5rem;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .hero-links a {
+    color: var(--accent); text-decoration: none;
+    font-size: 12px; letter-spacing: 1px;
+    border: 1px solid var(--accent);
+    padding: 8px 20px;
+    transition: all 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .hero-links a::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--accent); transform: translateX(-100%);
+    transition: transform 0.2s; z-index: -1;
+  }
+  .hero-links a:hover { color: #000; }
+  .hero-links a:hover::before { transform: translateX(0); }
+
+  /* SECTION */
+  section {
+    padding: 5rem 2rem;
+    max-width: 900px; margin: 0 auto;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .section-tag {
+    color: var(--accent); font-size: 12px; letter-spacing: 2px;
+  }
+  .section-line {
+    flex: 1; height: 1px; background: var(--border);
+  }
+  h2.section-title {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 700; color: var(--text);
+    letter-spacing: -1px;
+  }
+
+  /* WINDOW */
+  .window {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .window-bar {
+    background: var(--bg3);
+    padding: 8px 16px;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px; color: var(--muted);
+  }
+  .win-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .win-red { background: #ff5f57; }
+  .win-yellow { background: #febc2e; }
+  .win-green { background: #28c840; }
+  .window-body { padding: 1.5rem 1.5rem; }
+
+  /* ABOUT */
+  .about-text { color: var(--text); line-height: 1.9; font-size: 14px; }
+  .about-text .hi { color: var(--accent); font-size: 1.2rem; }
+
+  /* CGPA */
+  .cgpa-big {
+    font-size: 5rem; font-weight: 700;
+    color: var(--accent); line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .cgpa-label { color: var(--muted); font-size: 12px; letter-spacing: 2px; }
+  .cgpa-badge {
+    display: inline-block; margin-top: 1rem;
+    background: rgba(0,255,136,0.1);
+    border: 1px solid var(--accent);
+    color: var(--accent); font-size: 11px;
+    padding: 4px 14px; letter-spacing: 2px;
+  }
+  .sem-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+    gap: 1rem; margin-top: 2rem;
+  }
+  .sem-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    padding: 1rem 1.25rem;
+  }
+  .sem-year { color: var(--accent2); font-size: 11px; letter-spacing: 2px; margin-bottom: 0.75rem; }
+  .sem-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); padding: 3px 0; }
+  .sem-row span:last-child { color: var(--text); }
+
+  /* SKILLS */
+  .skills-grid {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .skill-tag {
+    font-size: 12px; letter-spacing: 1px;
+    padding: 5px 14px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: var(--bg3);
+    transition: all 0.2s; cursor: default;
+  }
+  .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+  .skill-category { color: var(--accent2); font-size: 11px; letter-spacing: 2px; margin: 1.5rem 0 0.75rem; }
+  .skill-category:first-child { margin-top: 0; }
+
+  /* EXPERIENCE */
+  .exp-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 1.5rem; margin-bottom: 1.25rem;
+    position: relative;
+  }
+  .exp-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--accent);
+  }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; }
+  .exp-title { font-size: 15px; font-weight: 700; color: var(--text); }
+  .exp-company { color: var(--accent); font-size: 13px; margin-top: 2px; }
+  .exp-date { color: var(--muted); font-size: 11px; letter-spacing: 1px; }
+  .exp-location { color: var(--muted); font-size: 11px; }
+  .exp-bullets { margin-top: 1rem; padding-left: 0; list-style: none; }
+  .exp-bullets li {
+    color: var(--muted); font-size: 13px; padding: 4px 0 4px 1.2rem;
+    position: relative; line-height: 1.7;
+  }
+  .exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+
+  /* PROJECTS */
+  .proj-card {
+    background: var(--card); border: 1px solid var(--border);
+    margin-bottom: 1.5rem; overflow: hidden;
+  }
+  .proj-terminal-bar {
+    background: var(--bg3); padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--muted);
+  }
+  .proj-body { padding: 1.5rem; }
+  .proj-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 0.75rem; }
+  .proj-cmd { color: var(--accent2); font-size: 12px; margin-bottom: 0.4rem; }
+  .proj-desc { color: var(--muted); font-size: 13px; line-height: 1.8; margin-bottom: 1rem; }
+  .proj-tech {
+    display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem;
+  }
+  .tech-pill {
+    font-size: 11px; padding: 3px 10px;
+    background: rgba(0,204,255,0.08);
+    border: 1px solid rgba(0,204,255,0.25);
+    color: var(--accent2);
+  }
+  .proj-links { display: flex; gap: 1rem; }
+  .proj-links a {
+    font-size: 12px; color: var(--accent);
+    text-decoration: none; letter-spacing: 1px;
+    border: 1px solid var(--border); padding: 5px 14px;
+    transition: all 0.2s;
+  }
+  .proj-links a:hover { border-color: var(--accent); }
+  .proj-links a.demo { color: var(--accent2); border-color: rgba(0,204,255,0.3); }
+  .proj-links a.demo:hover { border-color: var(--accent2); }
+
+  /* EDUCATION TIMELINE */
+  .edu-timeline { position: relative; padding-left: 2rem; }
+  .edu-timeline::before {
+    content: ''; position: absolute; left: 6px; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .edu-item { position: relative; margin-bottom: 2.5rem; }
+  .edu-dot {
+    position: absolute; left: -2rem; top: 4px;
+    width: 14px; height: 14px;
+    border: 2px solid var(--accent); background: var(--bg);
+    border-radius: 2px;
+  }
+  .edu-year { color: var(--accent); font-size: 11px; letter-spacing: 2px; margin-bottom: 0.4rem; }
+  .edu-degree { font-size: 15px; font-weight: 700; color: var(--text); }
+  .edu-school { color: var(--accent2); font-size: 13px; margin-top: 2px; }
+  .edu-detail { color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+  /* ACHIEVEMENTS */
+  .ach-list { list-style: none; }
+  .ach-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    background: var(--card);
+    margin-bottom: 0.75rem;
+    transition: border-color 0.2s;
+  }
+  .ach-item:hover { border-color: var(--accent); }
+  .ach-num {
+    color: var(--accent); font-size: 11px; min-width: 20px;
+    padding-top: 2px; opacity: 0.7;
+  }
+  .ach-text { color: var(--text); font-size: 13px; line-height: 1.7; }
+
+  /* CONTACT */
+  .contact-wrap {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 2rem;
+  }
+  .contact-label { color: var(--muted); font-size: 11px; letter-spacing: 2px; margin-bottom: 0.4rem; }
+  .contact-field {
+    background: var(--bg3); border: 1px solid var(--border);
+    padding: 10px 14px; width: 100%; margin-bottom: 1rem;
+    color: var(--text); font-family: var(--font); font-size: 13px;
+    outline: none; transition: border-color 0.2s;
+  }
+  .contact-field:focus { border-color: var(--accent); }
+  .contact-field::placeholder { color: var(--muted); }
+  textarea.contact-field { height: 100px; resize: vertical; }
+  .contact-btn {
+    background: var(--accent); color: #000;
+    border: none; padding: 10px 28px;
+    font-family: var(--font); font-size: 13px; font-weight: 700;
+    letter-spacing: 2px; cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .contact-btn:hover { opacity: 0.85; }
+  .contact-or { margin-top: 2rem; font-size: 12px; color: var(--muted); }
+  .contact-or-links { display: flex; gap: 1rem; margin-top: 0.75rem; }
+  .contact-or-links a {
+    color: var(--accent2); text-decoration: none;
+    font-size: 12px; border: 1px solid rgba(0,204,255,0.3);
+    padding: 6px 16px; transition: all 0.2s;
+  }
+  .contact-or-links a:hover { border-color: var(--accent2); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 12px; letter-spacing: 1px;
+  }
+  footer span { color: var(--accent); }
+
+  /* CURSOR BLINK */
+  .cursor { display: inline-block; width: 8px; height: 1em; background: var(--accent); vertical-align: middle; animation: blink 1s step-end infinite; margin-left: 4px; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1rem; }
+    .hero-name-big { letter-spacing: -1px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">KS</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-socials">
+    <a href="https://github.com/KusumaSrivalli" target="_blank">GitHub</a>
+    <a href="https://linkedin.com/in/srivalli-kusuma" target="_blank">LinkedIn</a>
+    <a href="https://leetcode.com" target="_blank">LeetCode</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" style="max-width:100%;padding-top:0;">
+  <div class="hero-grid"></div>
+  <div class="hero-avatar">KS</div>
+  <div class="hero-name-big">KUSUMA<br><span>SRIVALLI</span></div>
+  <div class="hero-sub">AI/ML Intern · <span>HPC Researcher</span> · DRDO Intern </div>
+  <div class="hero-college">IIInd Year @ KMIT, Hyderabad · CGPA 9.25 · Branch Topper<span class="cursor"></span></div>
+  <div class="hero-links">
+    <a href="https://github.com/KusumaSrivalli" target="_blank">GitHub</a>
+    <a href="https://linkedin.com/in/srivalli-kusuma" target="_blank">LinkedIn</a>
+    <a href="https://leetcode.com" target="_blank">LeetCode</a>
+    <a href="#contact">Contact</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-tag">// 01</span>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="window">
+    <div class="window-bar">
+      <div class="win-dot win-red"></div>
+      <div class="win-dot win-yellow"></div>
+      <div class="win-dot win-green"></div>
+      <span style="margin-left:8px;">about.md</span>
+    </div>
+    <div class="window-body">
+      <div class="about-text">
+        <p class="hi">👋 Hello, World!</p>
+        <br>
+        <p>I'm <strong style="color:var(--accent)">Kusuma Srivalli</strong>, currently pursuing a Bachelor of Technology in Information Technology at Keshav Memorial Institute of Technology, Hyderabad, with a CGPA of 9.25 — consistently ranked as Branch Topper.</p>
+        <br>
+        <p>I've worked as an <strong style="color:var(--accent2)">HPC Research Software Engineering Intern at DRDL (DRDO)</strong>, where I optimized GPU-accelerated CFD simulations, cutting missile-flow simulation runtimes from 30 days to 22 days. Currently, I'm an <strong style="color:var(--accent2)">AI/ML Intern at Teleparadigm Networks</strong>, building expression-tracking systems and ML pipelines.</p>
+        <br>
+        <p>I've built projects like <strong style="color:var(--accent)">Searchly</strong> — an AI-powered shopping assistant indexing 10K+ products, and <strong style="color:var(--accent)">PocketLLM</strong> — a fully offline mobile AI assistant running on-device inference. I'm a <strong style="color:var(--accent2)">Google APAC'25 Scholar</strong>, a <strong style="color:var(--accent2)">Cisco Ideathon 2025 Finalist</strong>, and winner of the GreenTech Hackathon 2025.</p>
+        <br>
+        <p>When I'm not building or researching, I'm grinding LeetCode — 1000+ problems and counting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CGPA -->
+<section id="cgpa">
+  <div class="section-header">
+    <span class="section-tag">// 02</span>
+    <h2 class="section-title">Academic Performance</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="window">
+    <div class="window-bar">
+      <div class="win-dot win-red"></div><div class="win-dot win-yellow"></div><div class="win-dot win-green"></div>
+      <span style="margin-left:8px;">academics.json</span>
+    </div>
+    <div class="window-body">
+      <div class="cgpa-big">9.25</div>
+      <div class="cgpa-label">OVERALL CGPA / 10</div>
+      <div class="cgpa-badge">BRANCH TOPPER — ALL SEMESTERS</div>
+      <div class="sem-grid">
+        <div class="sem-card">
+          <div class="sem-year">YEAR 1 · 2023–24</div>
+          <div class="sem-row"><span>Semester 1</span><span>8.89</span></div>
+          <div class="sem-row"><span>Semester 2</span><span>9.5</span></div>
+        </div>
+        <div class="sem-card">
+          <div class="sem-year">YEAR 2 · 2024–25</div>
+          <div class="sem-row"><span>Semester 1</span><span>9.15</span></div>
+          <div class="sem-row"><span>Semester 2</span><span>9.45</span></div>
+        </div>
+        <div class="sem-card">
+          <div class="sem-year">YEAR 3 · 2025–26</div>
+          <div class="sem-row"><span>Semester 1</span><span>9.25</span></div>
+          <div class="sem-row"><span>Semester 2</span><span>N/A</span></div>
+        </div>
+        <div class="sem-card">
+          <div class="sem-year">YEAR 4 · 2026–27</div>
+          <div class="sem-row"><span>Semester 1</span><span>N/A</span></div>
+          <div class="sem-row"><span>Semester 2</span><span>N/A</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-tag">// 03</span>
+    <h2 class="section-title">Skills & Expertise</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="window">
+    <div class="window-bar">
+      <div class="win-dot win-red"></div><div class="win-dot win-yellow"></div><div class="win-dot win-green"></div>
+      <span style="margin-left:8px;">skills.sh</span>
+    </div>
+    <div class="window-body">
+      <div class="skill-category">AI & Machine Learning</div>
+      <div class="skills-grid">
+        <span class="skill-tag">Artificial Neural Networks</span>
+        <span class="skill-tag">Deep Learning</span>
+        <span class="skill-tag">NLP</span>
+        <span class="skill-tag">RAG</span>
+        <span class="skill-tag">Scikit-learn</span>
+        <span class="skill-tag">Statistical Modelling</span>
+        <span class="skill-tag">Predictive Analytics</span>
+      </div>
+      <div class="skill-category">HPC & Computational</div>
+      <div class="skills-grid">
+        <span class="skill-tag">GPU Kernel Optimization</span>
+        <span class="skill-tag">Parallel Computing</span>
+        <span class="skill-tag">CFD Simulation</span>
+        <span class="skill-tag">CUDA</span>
+        <span class="skill-tag">gprof Profiling</span>
+        <span class="skill-tag">C/C++</span>
+      </div>
+      <div class="skill-category">Languages & Frameworks</div>
+      <div class="skills-grid">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Kotlin</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">React.js</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">Flask</span>
+        <span class="skill-tag">Spring Boot</span>
+        <span class="skill-tag">REST APIs</span>
+      </div>
+      <div class="skill-category">Data & Databases</div>
+      <div class="skills-grid">
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">R</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">Data Visualization</span>
+      </div>
+      <div class="skill-category">Cloud & Tools</div>
+      <div class="skills-grid">
+        <span class="skill-tag">AWS</span>
+        <span class="skill-tag">Microsoft Azure</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">Linux</span>
+        <span class="skill-tag">Pinecone</span>
+        <span class="skill-tag">HuggingFace</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-tag">// 04</span>
+    <h2 class="section-title">Work Experience</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-title">HPC Research Software Engineering Intern</div>
+        <div class="exp-company">Defence Research & Development Laboratory (DRDL - DRDO)</div>
+        <div class="exp-location">Hyderabad, Telangana</div>
+      </div>
+      <div class="exp-date">Mar 2025 – Nov 2025</div>
+    </div>
+    <ul class="exp-bullets">
+      <li>Contributed to the development and optimization of CUDA programs for Computational Fluid Dynamics (CFD) simulations</li>
+      <li>Achieved a 25% reduction in processing time and enhanced computational efficiency on an NVIDIA RTX 4080 GPU</li>
+      <li>Collaborated with a multidisciplinary team of engineers to implement high-performance computing solutions</li>
+      <li>Improved overall simulation speed and accuracy through optimization of CUDA code</li>
+      <li>Worked on high-performance computing and parallel processing techniques to improve simulation efficiency</li>
+    </ul>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-title">AI/ML Intern</div>
+        <div class="exp-company">Teleparadigm Networks — TAD: Tech for Autism and Dyslexia</div>
+        <div class="exp-location">Hyderabad, Telangana</div>
+      </div>
+      <div class="exp-date">Jun 2025 – Sept 2025</div>
+    </div>
+    <ul class="exp-bullets">
+      <li>Used Python and SQL to clean, analyze, and validate structured datasets, generating automated reports and insights for decision-making.</li>
+      <li>Digitized therapist reports and structured assessment workflows to improve data accessibility, review efficiency, and client-level analysis.</li>
+      <li>Built expression tracking system integrating computer vision with learning platform, demonstrating end-to-end system integration skills.</li>
+      <li>Collaborated on facial-expression dataset creation to support ML model training — experience with data services and migrations.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-tag">// 05</span>
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="proj-card">
+    <div class="proj-terminal-bar">
+      <div class="win-dot win-red"></div><div class="win-dot win-yellow"></div><div class="win-dot win-green"></div>
+      <span style="margin-left:8px;color:var(--accent)">searchly/</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-title">Searchly: AI-Powered Shopping Assistant</div>
+      <div class="proj-cmd">$cat README.md</div>
+      <div class="proj-desc">Developed Searchly, an AI-driven e-commerce assistant built on a robust microservices architecture with an agentic workflow that orchestrates data scraping, embedding, retrieval, and UI interactions. Features include "Aivy" natural-language chat, personalized recommendations via HuggingFace embeddings and Pinecone vector search, real-time product data scraping, JWT-based authentication, and a responsive React/Tailwind UI.</div>
+      <div class="proj-cmd">$ls tech-stack/</div>
+      <div class="proj-tech">
+        <span class="tech-pill">Flask</span>
+        <span class="tech-pill">React.js</span>
+        <span class="tech-pill">MongoDB</span>
+        <span class="tech-pill">HuggingFace</span>
+        <span class="tech-pill">Pinecone</span>
+      </div>
+      <div class="proj-cmd">$git remote -v</div>
+      <div class="proj-links">
+        <a href="https://github.com/KusumaSrivalli/searchly" target="_blank">View on GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-card">
+    <div class="proj-terminal-bar">
+      <div class="win-dot win-red"></div><div class="win-dot win-yellow"></div><div class="win-dot win-green"></div>
+      <span style="margin-left:8px;color:var(--accent)">pocketllm/</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-title">PocketLLM: Offline Mobile AI Assistant</div>
+      <div class="proj-cmd">$cat README.md</div>
+      <div class="proj-desc">Built a fully offline mobile AI assistant supporting calls, alarms, SMS, reminders, and conversational Q&A. Integrated llama.cpp via JNI for fast on-device inference using quantized GGUF models — privacy-first design with zero data sent to external servers.</div>
+      <div class="proj-cmd">$ls tech-stack/</div>
+      <div class="proj-tech">
+        <span class="tech-pill">Kotlin</span>
+        <span class="tech-pill">JNI</span>
+        <span class="tech-pill">llama.cpp</span>
+        <span class="tech-pill">GGUF Models</span>
+      </div>
+      <div class="proj-cmd">$git remote -v</div>
+      <div class="proj-links">
+        <a href="https://github.com/KusumaSrivalli/POCKET_LLM" target="_blank">View on GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-card">
+    <div class="proj-terminal-bar">
+      <div class="win-dot win-red"></div><div class="win-dot win-yellow"></div><div class="win-dot win-green"></div>
+      <span style="margin-left:8px;color:var(--accent)">pocketllm/</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-title">Spring Boot MongoDB REST API</div>
+      <div class="proj-cmd">$cat README.md</div>
+      <div class="proj-desc">Engineered RESTful APIs with full CRUD operations using Spring Boot, enabling efficient backend data handling
+and service scalability.Designed a layered architecture (Controller → Service → Repository) following SOLID principles</div>
+      <div class="proj-cmd">$ls tech-stack/</div>
+      <div class="proj-tech">
+        <span class="tech-pill">Spring Boot</span>
+        <span class="tech-pill">MongoDB</span>
+        <span class="tech-pill">REST API</span>
+        <span class="tech-pill">Maven</span>
+      </div>
+      <div class="proj-cmd">$git remote -v</div>
+      <div class="proj-links">
+        <a href="https://github.com/KusumaSrivalli/SpringBoot" target="_blank">View on GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-card">
+    <div class="proj-terminal-bar">
+      <div class="win-dot win-red"></div><div class="win-dot win-yellow"></div><div class="win-dot win-green"></div>
+      <span style="margin-left:8px;color:var(--accent)">expression-tracker/</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-title">Expression Tracker: Real-Time Emotion Analytics</div>
+      <div class="proj-cmd">$cat README.md</div>
+      <div class="proj-desc">Built a real-time analytics dashboard to monitor session-level emotional trends and generate actionable insights from 1K+ facial samples. Implemented real-time emotion recognition with 85%+ classification accuracy using deep learning models. Provided adaptive feedback, improving engagement during test sessions.</div>
+      <div class="proj-cmd">$ls tech-stack/</div>
+      <div class="proj-tech">
+        <span class="tech-pill">MERN Stack</span>
+        <span class="tech-pill">Computer Vision</span>
+        <span class="tech-pill">Deep Learning</span>
+      </div>
+      <div class="proj-cmd">$git remote -v</div>
+      <div class="proj-links">
+        <a href="https://github.com/KusumaSrivalli/Dyslexic" target="_blank">View on GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header">
+    <span class="section-tag">// 06</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-timeline">
+    <div class="edu-item">
+      <div class="edu-dot"></div>
+      <div class="edu-year">2021 – 2023</div>
+      <div class="edu-degree">Class 12 — MPC</div>
+      <div class="edu-school">SR Junior College, Warangal</div>
+      <div class="edu-detail">Score: 979 / 1000</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-dot"></div>
+      <div class="edu-year">2023 – 2027 (Expected)</div>
+      <div class="edu-degree">B.Tech in Information Technology</div>
+      <div class="edu-school">Keshav Memorial Institute of Technology, Hyderabad</div>
+      <div class="edu-detail">CGPA: 9.25 / 10 &nbsp;·&nbsp; Branch Topper — All Semesters</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-header">
+    <span class="section-tag">// 07</span>
+    <h2 class="section-title">Achievements & Awards</h2>
+    <div class="section-line"></div>
+  </div>
+  <ul class="ach-list">
+    <li class="ach-item">
+      <span class="ach-num">01</span>
+      <span class="ach-text"><strong style="color:var(--accent)">Google APAC'25 Scholar</strong> — Selected as a Google Asia Pacific 2025 Scholar.</span>
+    </li>
+    <li class="ach-item">
+      <span class="ach-num">02</span>
+      <span class="ach-text"><strong style="color:var(--accent)">Cisco Ideathon 2025 Finalist</strong> — Selected among top teams competing nationwide with 400+ participating teams.</span>
+    </li>
+    <li class="ach-item">
+      <span class="ach-num">03</span>
+      <span class="ach-text"><strong style="color:var(--accent)">GreenTech Hackathon 2025 Winner</strong> — Won among 100+ teams at Vasavi College of Engineering.</span>
+    </li>
+    <li class="ach-item">
+      <span class="ach-num">04</span>
+      <span class="ach-text"><strong style="color:var(--accent)">Branch Topper</strong> — Maintained a CGPA of 9.25/10, ranked as Branch Topper for all semesters at KMIT.</span>
+    </li>
+    <li class="ach-item">
+      <span class="ach-num">05</span>
+      <span class="ach-text"><strong style="color:var(--accent)">LeetCode 1000+</strong> — Solved 1000+ problems covering DSA, OOPs, and real-world problem-solving.</span>
+    </li>
+  </ul>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-tag">// 08</span>
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="window">
+    <div class="window-bar">
+      <div class="win-dot win-red"></div><div class="win-dot win-yellow"></div><div class="win-dot win-green"></div>
+      <span style="margin-left:8px;">contact@kusuma-terminal</span>
+      &nbsp;&nbsp;<span style="color:var(--accent)">$./send-message.sh</span>
+    </div>
+    <div class="window-body">
+      <div class="contact-wrap" style="background:transparent;border:none;padding:0;">
+        <div>
+          <div class="contact-label">Enter your name:</div>
+          <input class="contact-field" type="text" placeholder="> " />
+        </div>
+        <div>
+          <div class="contact-label">Enter your email:</div>
+          <input class="contact-field" type="email" placeholder="> " />
+        </div>
+        <div>
+          <div class="contact-label">Subject:</div>
+          <input class="contact-field" type="text" placeholder="> " />
+        </div>
+        <div>
+          <div class="contact-label">Message:</div>
+          <textarea class="contact-field" placeholder="> "></textarea>
+        </div>
+        <button class="contact-btn" onclick="alert('Message sent! ✓')">SEND MESSAGE</button>
+        <div class="contact-or">Or connect via:</div>
+        <div class="contact-or-links">
+          <a href="https://linkedin.com/in/srivalli-kusuma" target="_blank">LinkedIn</a>
+          <a href="https://github.com/KusumaSrivalli" target="_blank">GitHub</a>
+          <a href="mailto:kusumasrivalli1@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>2025 - <span>Kusuma Srivalli</span> &nbsp;·&nbsp; Built with Determination</p>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.exp-card, .proj-card, .edu-item, .ach-item, .window').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
